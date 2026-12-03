@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مِداد | إنشاء حساب</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+
+  <!-- ============ SHARED HEADER ============ -->
+  <header class="site-header">
+    <a href="index.html" class="logo"><img src="images/midad_logo_high_res.webp" > </a>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="index.html#books">كتبي</a>
+      <a href="signup.html" class="active">إنشاء حساب</a>
+      <a href="about.html">عن متجرنا</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-card">
+      <h1>إنشاء حساب جديد</h1>
+      <p class="form-intro">انضم إلى مجتمع القرّاء واحصل على عروض حصرية.</p>
+
+      <!-- "required" and type="email" make the browser stop the submission when a field is empty or wrong.
+           Every field has a name: a field without a name is not sent (Lecture 3). -->
+      <form action="#" method="post">
+
+        <div class="form-field">
+          <label for="fullname">الاسم الكامل</label>
+          <input type="text" id="fullname" name="fullname" placeholder="مثال: أحمد محمد" required>
+        </div>
+
+        <div class="form-field">
+          <label for="email">البريد الإلكتروني</label>
+          <!-- type="email" makes the browser check that the value looks like an email (Lecture 3) -->
+          <input type="email" id="email" name="email" placeholder="name@example.com" required>
+        </div>
+
+        <div class="form-field">
+          <label for="password">كلمة المرور</label>
+          <!-- type="password" hides the characters (Lecture 3) -->
+          <input type="password" id="password" name="password" placeholder="••••••••" required>
+        </div>
+
+        <div class="form-field">
+          <label for="phone">رقم الهاتف</label>
+          <!-- type="tel" shows a number keyboard on phones (Lecture 3) -->
+          <input type="tel" id="phone" name="phone" placeholder="0911111111" required>
+        </div>
+
+        <div class="form-field">
+          <label for="city">المدينة</label>
+          <!-- The first option has an empty value, so "required" rejects it -->
+          <select id="city" name="city" required>
+            <option value="">اختر مدينتك</option>
+            <option value="damascus">دمشق</option>
+            <option value="aleppo">حلب</option>
+            <option value="homs">حمص</option>
+            <option value="hama">حماة</option>
+            <option value="latakia">اللاذقية</option>
+            <option value="tartus">طرطوس</option>
+            <option value="other">أخرى</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>التصنيفات المفضلة</legend>
+          <div class="checkbox-grid">
+            <div class="checkbox-item">
+              <input type="checkbox" id="cat-novel" name="categories" value="novel">
+              <label for="cat-novel">روايات</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="cat-history" name="categories" value="history">
+              <label for="cat-history">تاريخ</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="cat-science" name="categories" value="science">
+              <label for="cat-science">علوم</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="cat-self" name="categories" value="self">
+              <label for="cat-self">تطوير الذات</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="cat-kids" name="categories" value="kids">
+              <label for="cat-kids">كتب الأطفال</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="cat-poetry" name="categories" value="poetry">
+              <label for="cat-poetry">شعر</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="checkbox-item terms">
+          <input type="checkbox" id="terms" name="terms" required>
+          <label for="terms">أوافق على الشروط والأحكام</label>
+        </div>
+
+        <div>
+          <button type="submit" class="btn">إنشاء الحساب</button>
+          <!-- type="reset" clears all the fields (Lecture 3) -->
+          <button type="reset" class="btn">مسح الحقول</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ SHARED FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <section>
+        <h3> مِداد </h3>
+        <p>مكتبة عربية تجمع لكم أجمل الروايات والكتب الفكرية والتاريخية بأسعار مناسبة وخدمة قريبة من القارئ.</p>
+      </section>
+      <section>
+        <h3>روابط سريعة</h3>
+        <nav>
+          <a href="index.html">الرئيسية</a>
+          <a href="index.html#books">كتبي</a>
+          <a href="signup.html">إنشاء حساب</a>
+          <a href="about.html">عن متجرنا</a>
+        </nav>
+      </section>
+      <section>
+        <h3>تواصل معنا</h3>
+        <p>info@katbi.example</p>
+        <p>0110000000</p>
+      </section>
+    </div>
+    <p class="copyright">&copy; 2026 مِداد. جميع الحقوق محفوظة.</p>
+  </footer>
+
+</body>
+</html>
