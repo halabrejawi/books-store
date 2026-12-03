@@ -1,0 +1,216 @@
+/* =====================================================
+   base.css : shared by ALL pages
+   ===================================================== */
+
+/* ---------- Variables (Lecture 3): change a color here, it changes everywhere ---------- */
+:root {
+  --color-white: #FFFFFF;
+  --color-bg: #FBF5EA;           /* page background */
+  --color-bg-alt: #F3E7D0;       /* second background for alternate sections */
+  --color-dark: #3B2314;         /* header, footer, headings */
+  --color-primary: #A8472B;      /* buttons */
+  --color-accent: #D4A24C;       /* gold details */
+  --color-accent-light: #FFF6DD; /* light gold highlight */
+  --color-text: #2F2A26;
+  --color-muted: #6F645B;
+  --color-border: #E6D9C3;
+
+  --color-success: #2E7D4F;
+  --color-error: #C0392B;
+
+  --color-overlay: rgba(59, 35, 20, 0.75);  /* dark box over the hero image */
+  --color-shadow: rgba(59, 35, 20, 0.2);    /* card shadow */
+
+
+  --font-main: 'Cairo', sans-serif;
+
+
+  --spacing-small: 10px;
+  --spacing-med: 20px;
+  --spacing-large: 40px;
+
+  /* Every font size is calculated from the base size (Lecture 4) */
+  --base-font-size: 16px;
+  --font-size-2: calc(var(--base-font-size) * 1.3);
+  --font-size-3: calc(var(--font-size-2) * 1.3);
+  --font-size-4: calc(var(--font-size-3) * 1.3);
+}
+
+/* ---------- Reset  ---------- */
+* {
+  box-sizing: border-box;   /* width includes padding and border */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--base-font-size);
+  line-height: 1.8;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3 {
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-small);
+}
+
+h1 { font-size: var(--font-size-4); }
+h2 { font-size: var(--font-size-3); }
+h3 { font-size: var(--font-size-2); }
+
+p { 
+  margin-bottom: var(--spacing-small);
+}
+
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+img {
+  width: 100%;              /* the image fills its container */
+  display: block;
+}
+
+/* ---------- Layout helpers ---------- */
+.container { 
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;           /* auto left/right margins = centered */
+}
+
+.section {
+  padding: var(--spacing-large) 0;
+}
+
+.alt-bg {
+  background-color: var(--color-bg-alt);
+}
+
+.section-title {
+  text-align: center;
+  padding: 0 0 var(--spacing-small) 0;
+  margin-bottom: var(--spacing-large);
+  border-bottom: 3px solid var(--color-accent);   /* gold line under the title */
+}
+
+/* ---------- Header and nav ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;   /* logo at one end, links at the other */
+  align-items: center;
+  padding: var(--spacing-small) var(--spacing-large);
+  background-color: var(--color-dark);
+}
+
+.logo  {
+  width: 5%;
+}
+
+.site-header nav {
+  display: flex;
+  gap: var(--spacing-med);
+}
+
+.site-header nav a {
+  color: var(--color-white);
+  font-size: var(--font-size-2);
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {         
+  color: var(--color-accent);
+
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.6em 1.5em;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  border-radius: 25px;
+  font-family: var(--font-main);    
+  font-size: var(--base-font-size);
+  font-weight: 700;
+}
+
+.btn:hover {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  cursor: pointer;
+}
+
+.btn-accent {                       
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-top: var(--spacing-large);
+  background-color: var(--color-dark);
+  color: var(--color-border);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--spacing-med);
+}
+
+.site-footer h3 {
+  color: var(--color-accent);
+}
+
+.site-footer nav {
+  display: flex;
+  flex-direction: column;           
+}
+
+.site-footer nav a {
+  color: var(--color-border);
+}
+
+.copyright {
+  margin: var(--spacing-large) 0 0 0;
+  padding: var(--spacing-med);
+  text-align: center;
+  border-top: 1px solid var(--color-muted);
+}
+
+/* =====================================================
+   MEDIA QUERIES (always last)
+   ===================================================== */
+
+/* Phone: stacked header and menu, one footer column, smaller text */
+@media only screen and (max-width: 600px) {
+
+  .logo{
+    width: 60px;
+  }
+  
+
+  :root {
+    --base-font-size: 15px;
+  }
+
+  .site-header,
+  .site-header nav {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .site-header nav {
+    gap: 0;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
