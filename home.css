@@ -11,7 +11,7 @@
   margin: var(--spacing-med) auto;
   border-radius: 12px;
   background-color: var(--color-dark);        /* shown if the image is missing */
-  background-image: url(../images/واجهة.webp);
+  background-image: url(images/واجهة.webp);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
